@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My NASA Space Gallery</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #0b0d17; color: #ffffff; text-align: center; padding: 20px; margin: 0; }
+        .container { max-width: 800px; margin: 20px auto; background-color: #15192b; padding: 25px; border-radius: 12px; }
+        h1 { color: #4da6ff; }
+        input, button { padding: 10px 15px; font-size: 16px; border-radius: 6px; border: none; margin: 5px; }
+        button { background-color: #4da6ff; color: #0b0d17; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #3385ff; color: white; }
+        img { max-width: 100%; border-radius: 8px; margin: 15px 0; }
+        p { line-height: 1.6; text-align: left; color: #d0d6f9; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚀 NASA Real Space Explorer</h1>
+        <input type="text" id="search-input" value="Nebula" placeholder="खोज्नुहोस् (जस्तै: Mars, Moon)">
+        <button onclick="searchNasa()">🌌 वास्तविक फोटो हेर्नुहोस्</button>
+
+        <h2 id="title">NASA को सर्भरबाट डेटा लोड हुँदैछ...</h2>
+        <img id="space-img" src="" alt="NASA Space Image" style="display:none;">
+        <p id="explanation"></p>
+    </div>
+
+    <script>
+        function searchNasa() {
+            const query = document.getElementById('search-input').value || "Galaxy";
+            const url = "https://" + "images-api.nasa.gov" + "/search?q=" + query + "&media_type=image";
+
+            document.getElementById('title').innerText = "खोज्दैछ...";
+            document.getElementById('space-img').style.display = "none";
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    const items = data.collection.items;
+                    // रेन्डमली एउटा वास्तविक फोटो छान्ने
+                    const randomItem = items[Math.floor(Math.random() * Math.min(items.length, 30))];
+                    
+                    document.getElementById('title').innerText = randomItem.data[0].title;
+                    
+                    const imgElement = document.getElementById('space-img');
+                    imgElement.src = randomItem.links[0].href;
+                    imgElement.style.display = "inline-block";
+                    
+                    document.getElementById('explanation').innerText = randomItem.data[0].description;
+                })
+                .catch(error => {
+                    document.getElementById('title').innerText = "डेटा लोड हुन सकेन!";
+                    console.error("Error:", error);
+                });
+        }
+
+        searchNasa();
+    </script>
+
+</body>
+</html>
