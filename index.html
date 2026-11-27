@@ -92,13 +92,13 @@ async function go(){
     const data=await res.json();
     const items=data.collection.items;
     if(!items||!items.length){title.innerText='No results found!';return}
-    const item=items[Math.floor(Math.random()*Math.min(items.length,25))];
-    const info=item.data;
+    const item=items.at(Math.floor(Math.random()*Math.min(items.length,25)));
+    const info=item.data.at(0);
     title.innerText=info.title;
-    meta.innerText='Archived: '+(info.date_created?info.date_created.split('T'):'NASA');
+    meta.innerText='Archived: '+(info.date_created?info.date_created.split('T').at(0):'NASA');
     desc.innerText=info.description||'Official NASA media.';desc.style.display='block';
     if(type==='image'){
-      img.src=item.links.href;img.style.display='inline-block';
+      img.src=item.links.at(0).href;img.style.display='inline-block';
     }else{
       const aRes=await fetch(item.href);
       const links=await aRes.json();
